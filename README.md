@@ -32,7 +32,7 @@ The project is organized into several standard Rust folders and files:
 ### How to Build and Run
 1. Clone the project to your computer:
    ```bash
-   git clone https://github.com
+   git clone https://github.com/AutoRootAI
    cd AutoRootAI
    ```
 2. Build the project using Cargo:
