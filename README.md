@@ -24,7 +24,7 @@ The project is organized into several standard Rust folders and files:
 
 ## Getting Started
 
-### What You Need
+### What You Need   
 * A Linux system for testing
 * Rust and Cargo installed on your machine
 * Any required AI API keys (if used by your setup)
