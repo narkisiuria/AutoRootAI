@@ -14,7 +14,7 @@
 
 ## About the Project
 This tool looks for weak spots on a Linux system and tries to raise user permissions to the highest level, known as root. It runs automated checks, such as scanning for SUID files, and uses AI to help find the best path forward without needing step by step human input. Security researchers and ethical hackers use tools like this to test Linux systems and fix weak points before attackers find them.
-
+ 
 ## What Is Inside
 The project is organized into several standard Rust folders and files:
 * **src:** The main folder holding the Rust source code and modules (such as the SUID check module).
@@ -24,7 +24,7 @@ The project is organized into several standard Rust folders and files:
 
 ## Getting Started
 
-### What You Need
+### What You Need   
 * A Linux system for testing
 * Rust and Cargo installed on your machine
 * Any required AI API keys (if used by your setup)
