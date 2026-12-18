@@ -1,9 +1,9 @@
 # Last Cargo Test output
 
 ```bash
-   Compiling AutoRootAI v0.1.0 (C:\Users\Uria Narkisi\Documents\AutoRootAI)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.23s                                   
-     Running unittests src\lib.rs (target\debug\build\AutoRootAI/d8d802397dfccc59\out\AutoRootAI-d8d802397dfccc59.exe)
+Compiling AutoRootAI v0.1.0 (C:\Users\Uria Narkisi\Documents\AutoRootAI)
+Finished `test` profile [unoptimized + debuginfo] target(s) in 1.23s                                   
+Running unittests src\lib.rs (target\debug\build\AutoRootAI/d8d802397dfccc59\out\AutoRootAI-d8d802397dfccc59.exe)
 
 running 0 tests
 
