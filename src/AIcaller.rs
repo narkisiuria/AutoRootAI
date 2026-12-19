@@ -22,7 +22,7 @@ pub async fn ask_grok(sys_prompt: &str, user_content: &str) -> Result<String, Bo
             {"role": "user", "content": &user_content}
         ],
         "temperature": 0,
-        "reasoning_effort": "low"
+        "reasoning_effort": "low" 
     });
 
     let client = if std::env::var("NO_PROXY").is_ok() {
