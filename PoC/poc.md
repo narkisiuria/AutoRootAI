@@ -30,7 +30,7 @@ Running SUID check...
 /usr/bin/newgrp
 /usr/bin/pkexec
 /usr/bin/umount
-/usr/bin/su
+/usr/bin/su 
 /usr/bin/sudo
 /usr/bin/chfn
 /usr/lib/policykit-1/polkit-agent-helper-1
