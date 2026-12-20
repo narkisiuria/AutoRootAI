@@ -141,14 +141,19 @@ uid=33(www-data) gid=33(www-data) euid=0(root) groups=33(www-data)
 ```
 
 ## 🧰 Modules / Vulnerability Classes
-Module	What it checks
-suid	SUID binaries (find / -perm -4000)
-sudo	sudo -l misconfigurations (NOPASSWD, etc.)
-groups	Dangerous group membership (e.g. docker, lxd)
-kernel	Kernel version / old local exploit candidates
-creds	Plaintext credentials, history, scripts
-toolbox	Available tools so the AI only proposes runnable commands
-Tests live under tests/ (suid_test.rs, sudo_test.rs, kernel_test.rs, groups_test.rs, creds_test.rs) and validate AI output for vulnerable and non-vulnerable fake recon.
+
+| Module | What it checks |
+|---|---|
+| `suid` | SUID binaries (`find / -perm -4000`) |
+| `sudo` | `sudo -l` misconfigurations (NOPASSWD, etc.) |
+| `groups` | Dangerous group membership (e.g. `docker`, `lxd`) |
+| `kernel` | Kernel version / old local exploit candidates |
+| `caps` | Linux capabilities (`getcap -r / 2>/dev/null`) |
+| `cron` | Cron files, writable cron/systemd files, systemd timers |
+| `creds` | Plaintext credentials, history, scripts |
+| `toolbox` | Available tools so the AI only proposes runnable commands |
+
+Tests live under `tests/` (`suid_test.rs`, `sudo_test.rs`, `kernel_test.rs`, `groups_test.rs`, `creds_test.rs`) and validate AI output for vulnerable and non-vulnerable fake recon.
 
 ```bash
 # Run all tests (requires GROQ_API_KEY + NO_PROXY)
