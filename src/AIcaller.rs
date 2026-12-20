@@ -7,11 +7,16 @@ use std::error::Error;
 
 pub async fn ask_grok(sys_prompt: &str, user_content: &str) -> Result<String, Box<dyn Error>> {
     dotenv::dotenv().ok();
-    let keys: Vec<String> = vec![
-        std::env::var("GROQ_API_KEY").unwrap(),
-        std::env::var("GROQ_API_KEY2").unwrap(),
-        std::env::var("GROQ_API_KEY3").unwrap(),
-    ];
+
+    let keys: Vec<String> = ["GROQ_API_KEY", "GROQ_API_KEY2", "GROQ_API_KEY3"]
+        .iter()
+        .filter_map(|k| std::env::var(k).ok())
+        .filter(|v| !v.trim().is_empty())
+        .collect();
+
+    if keys.is_empty() {
+        return Err("No GROQ_API_KEY* environment variables set".into());
+    }
 
     let model: &str = "openai/gpt-oss-20b";
 
@@ -22,7 +27,7 @@ pub async fn ask_grok(sys_prompt: &str, user_content: &str) -> Result<String, Bo
             {"role": "user", "content": &user_content}
         ],
         "temperature": 0,
-        "reasoning_effort": "low" 
+        "reasoning_effort": "low"
     });
 
     let client = if std::env::var("NO_PROXY").is_ok() {
@@ -45,17 +50,15 @@ pub async fn ask_grok(sys_prompt: &str, user_content: &str) -> Result<String, Bo
 
         let status = response.status();
 
-        if status == 429 || status == 401 {
+        if status == 429 || status == 401 || status == 403 {
             last_err = Some(format!("key index {} failed with status {}", i, status));
-            continue; // try next key
+            continue;
         }
 
         if !status.is_success() {
-            // some other real error (500, bad request, etc) - no point rotating keys for this
             return Err(format!("Groq request failed: {}", status).into());
         }
 
-        // success - parse and return
         let response_json: Value = response.json().await?;
         let reply = response_json["choices"][0]["message"]["content"]
             .as_str()
@@ -65,6 +68,5 @@ pub async fn ask_grok(sys_prompt: &str, user_content: &str) -> Result<String, Bo
         return Ok(reply);
     }
 
-    // all keys exhausted
     Err(format!("All API keys exhausted. Last error: {:?}", last_err).into())
 }
