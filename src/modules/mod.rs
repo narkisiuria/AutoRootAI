@@ -5,3 +5,4 @@ pub mod creds;
 pub mod groups;
 pub mod toolbox;
 pub mod caps;
+pub mod cron;
