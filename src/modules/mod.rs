@@ -4,3 +4,4 @@ pub mod kernel;
 pub mod creds;
 pub mod groups;
 pub mod toolbox;
+pub mod caps;

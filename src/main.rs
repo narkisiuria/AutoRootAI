@@ -52,6 +52,10 @@ async fn main() {
     let creds_check_output = modules::creds::run_initial_creds_check();
     println!("[CREDS CHECK OUTPUT] {}", creds_check_output);
 
+    println!("Running CAPS check...");
+    let caps_check_output = modules::caps::run_initial_caps_check();
+    println!("[CAPS CHECK OUTPUT] {}", caps_check_output);
+
     println!("Running TOOLBOX check...");
     let toolbox_check_output = modules::toolbox::run_initial_toolbox_check();
     println!("[TOOLBOX CHECK OUTPUT]\n{}", toolbox_check_output);
@@ -59,12 +63,13 @@ async fn main() {
     if let Ok(brain_url) = std::env::var("BRAIN_URL") {
         let brain_url = brain_url.trim_end_matches('/').to_string();
         let recon = format!(
-            "ATTACKER_URL: {}\n\nSUID binaries found:\n{}\n\nSUDO:\n{}\n\nGROUPS:\n{}\n\nKERNEL:\n{}\n\nCREDS:\n{}\n\nTOOLBOX:\n{}",
+            "ATTACKER_URL: {}\n\nSUID binaries found:\n{}\n\nSUDO:\n{}\n\nGROUPS:\n{}\n\nKERNEL:\n{}\n\nCAPS:\n{}\n\nCREDS:\n{}\n\nTOOLBOX:\n{}",
             brain_url,
             suid_check_output,
             sudo_check_output,
             groups_check_output,
             kernel_check_output,
+            caps_check_output,
             creds_check_output,
             toolbox_check_output
         );
