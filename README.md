@@ -14,7 +14,7 @@
 ██╔══██║██║   ██║   ██║   ██║   ██║██╔══██╗██║   ██║██║   ██║   ██║   ██╔══██║██║
 ██║  ██║╚██████╔╝   ██║   ╚██████╔╝██║  ██║╚██████╔╝╚██████╔╝   ██║   ██║  ██║██║
 ╚═╝  ╚═╝ ╚═════╝    ╚═╝    ╚═════╝ ╚═╝  ╚═╝ ╚═════╝  ╚═════╝    ╚═╝   ╚═╝  ╚═╝╚═╝
-                       v2.3 - AI Powered Privilege Escalation
+                       v1.1 - AI Powered Privilege Escalation
 ```
 
 AutoRootAI is a Rust tool that uses AI and automation to gain root access on a Linux target in a single run.
