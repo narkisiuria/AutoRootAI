@@ -161,6 +161,17 @@ export NO_PROXY="*"
 cargo test -- --nocapture
 ```
 
+## 📦 Hosted Exploits
+
+`brain.py` serves pre-hosted, ready-to-run exploits from `deploy/exploits/` at `ATTACKER_URL/exploits/<file>`. The AI is prompted to pick the one matching the recon.
+
+| File | Vulnerability | Requirements on target | Trigger condition |
+|---|---|---|---|
+| `PwnKit` | CVE-2021-4034 (pkexec SUID) | `/usr/bin/pkexec` has SUID bit | `pkexec` appears in SUID list |
+| `exploit_nss.py` | CVE-2021-3156 (sudo Baron Samedit) | `sudo` version 1.8.2–1.8.31p2 or 1.9.0–1.9.5p1, `python3` available | `[version]` in sudo recon shows a vulnerable version |
+
+> `exploit_nss.py` creates `libnss_*` files in the current directory, so the AI is prompted to `cd /tmp` before running it.
+
 ## 🗺️ Roadmap
 □ Host more pre-compiled exploit binaries in deploy/exploits/ (kernel exploits, sudo baron samediton, etc.)
 □ Auto-exec /tmp/rb -p for an immediate interactive root shell
