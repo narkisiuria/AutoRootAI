@@ -174,10 +174,15 @@ cargo test -- --nocapture
 
 ## 🗺️ Roadmap
 □ Host more pre-compiled exploit binaries in deploy/exploits/ (kernel exploits, sudo baron samediton, etc.)
+
 □ Auto-exec /tmp/rb -p for an immediate interactive root shell
+
 □ Add more recon modules (capabilities, cron/systemd, NFS, env secrets)
+
 □ Support multiple exploit retries if the first ACTION fails
+
 □ Improve report output (findings + remediation summary)
+
 
 ## ⚠️ Disclaimer
 This project is for educational, authorized penetration testing, and CTF/OffSec lab use only. Do not use against systems you do not own or have explicit written permission to test.
