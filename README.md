@@ -117,7 +117,7 @@ print [ACTION STDOUT] including euid=0(root) and proof/flag files,
 print [+] ROOT ACHIEVED!.
 ```
 
-## 🧪 Example (OffSec Debian 10 — PwnKit)
+## 🧪 Example (OffSec Debian 10 - PwnKit)
 Recon identifies /usr/bin/pkexec and wget/python3 available (no gcc/git/internet).
 
 The AI returns:
