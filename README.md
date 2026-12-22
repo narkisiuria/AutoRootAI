@@ -114,7 +114,7 @@ download and execute the AI's exploit chain from the Kali HTTP server (e.g. PwnK
 
 print [ACTION STDOUT] including euid=0(root) and proof/flag files,
 
-print [+] ROOT ACHIEVED!.
+print [+] ROOT ACHIEVED!
 ```
 
 ## 🧪 Example (OffSec Debian 10 - PwnKit)
