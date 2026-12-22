@@ -82,7 +82,7 @@ brain.py listens on :8888:
 1. Prepare Kali (brain)
 ```bash
 cd AutoRootAI
-export GROQ_API_KEY="gsk_..."
+export GROQ_API_KEY="your key"
 python3 brain.py
 Brain starts on http://<KALI_IP>:8888.
 ```
