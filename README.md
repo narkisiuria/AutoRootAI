@@ -160,7 +160,7 @@ Tests live under `tests/` (`suid_test.rs`, `sudo_test.rs`, `kernel_test.rs`, `gr
 export NO_PROXY="*"
 cargo test -- --nocapture
 ```
-
+ 
 ## 📦 Hosted Exploits
 
 `brain.py` serves pre-hosted, ready-to-run exploits from `deploy/exploits/` at `ATTACKER_URL/exploits/<file>`. The AI is prompted to pick the one matching the recon.
